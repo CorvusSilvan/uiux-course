@@ -1,0 +1,72 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "NyxHelix/1.0.0": {
+        "dependencies": {
+          "SharpVectors.Wpf": "1.8.4"
+        },
+        "runtime": {
+          "NyxHelix.dll": {}
+        }
+      },
+      "SharpVectors.Wpf/1.8.4": {
+        "runtime": {
+          "lib/net8.0-windows7.0/SharpVectors.Converters.Wpf.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Converters.Wpf.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Core.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Core.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Css.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Css.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Dom.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Dom.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Model.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Model.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Rendering.Wpf.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Rendering.Wpf.dll"
+          },
+          "lib/net8.0-windows7.0/SharpVectors.Runtime.Wpf.dll": {
+            "assemblyVersion": "1.8.4.0",
+            "fileVersion": "1.8.4.0",
+            "localPath": "SharpVectors.Runtime.Wpf.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NyxHelix/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharpVectors.Wpf/1.8.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-m5eb7aijSzgNhiOP2uEdytbLWH621N2uwT7N2RRI+Q6ZbORaQQsfD6apVPnqJCertMIEpNjrhmZNmRz+RA04KQ==",
+      "path": "sharpvectors.wpf/1.8.4",
+      "hashPath": "sharpvectors.wpf.1.8.4.nupkg.sha512"
+    }
+  }
+}

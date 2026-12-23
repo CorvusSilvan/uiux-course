@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "cHFz3ut5Me8=",
+  "success": true,
+  "projectFilePath": "E:\\хаи\\2 курс\\юайюх\\lab-01\\lab-01\\NyxHelix.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\JohnDoe\\.nuget\\packages\\sharpvectors.wpf\\1.8.4\\sharpvectors.wpf.1.8.4.nupkg.sha512",
+    "C:\\Users\\JohnDoe\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\JohnDoe\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\JohnDoe\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\JohnDoe\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.34\\microsoft.netcore.app.host.win-x64.8.0.34.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,15 @@
+<Application x:Class="NyxHelix.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <!-- Палітра NYX HELIX: 4 кольори -->
+        <Color x:Key="NyxBlackColor">#0D0D0F</Color>
+        <Color x:Key="AlertRedColor">#C8102E</Color>
+        <Color x:Key="LabWhiteColor">#F2F2F2</Color>
+        <Color x:Key="SteelGreyColor">#8A8F98</Color>
+        <SolidColorBrush x:Key="NyxBlack" Color="{StaticResource NyxBlackColor}"/>
+        <SolidColorBrush x:Key="AlertRed" Color="{StaticResource AlertRedColor}"/>
+        <SolidColorBrush x:Key="LabWhite" Color="{StaticResource LabWhiteColor}"/>
+        <SolidColorBrush x:Key="SteelGrey" Color="{StaticResource SteelGreyColor}"/>
+    </Application.Resources>
+</Application>

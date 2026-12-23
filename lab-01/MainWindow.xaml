@@ -1,0 +1,61 @@
+<Window x:Class="NyxHelix.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+        Title="NYX HELIX — Strain Control System" Width="980" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource NyxBlack}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Бічна панель -->
+        <Border Grid.Column="0" BorderBrush="{StaticResource SteelGrey}" BorderThickness="0,0,1,0" Padding="16">
+            <DockPanel>
+                <svgc:SvgViewbox DockPanel.Dock="Top" Source="/Assets/logo-transparent.svg" Height="70" Margin="0,0,0,24"/>
+                <TextBlock DockPanel.Dock="Bottom" Text="v1.0.0 · 2026" Foreground="{StaticResource SteelGrey}" FontSize="12"/>
+                <StackPanel>
+                    <Button Content="Реєстр штамів" Margin="0,0,0,8" Padding="8"/>
+                    <Button Content="Лабораторії" Margin="0,0,0,8" Padding="8"/>
+                    <Button x:Name="AboutButton" Content="Про застосунок" Padding="8" Click="AboutButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Робоча область -->
+        <Grid Grid.Column="1" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Реєстр штамів (навчальні вигадані дані)"
+                       Foreground="{StaticResource LabWhite}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+            <DataGrid Grid.Row="1" x:Name="StrainGrid" AutoGenerateColumns="True" IsReadOnly="True"
+                      Background="{StaticResource NyxBlack}" Foreground="Black"/>
+        </Grid>
+
+        <!-- Вікно «Про застосунок» -->
+        <Border x:Name="AboutPanel" Grid.ColumnSpan="2" Visibility="Collapsed"
+                Background="#E60D0D0F">
+            <Border Width="520" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource NyxBlack}"
+                    BorderBrush="{StaticResource AlertRed}" BorderThickness="2">
+                <StackPanel>
+                    <svgc:SvgViewbox Source="/Assets/logo-transparent.svg" Height="90"/>
+                    <TextBlock Text="NYX HELIX — Strain Control System" Foreground="{StaticResource LabWhite}"
+                               FontSize="18" FontWeight="SemiBold" Margin="0,16,0,8" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Версія: 1.0.0" Foreground="{StaticResource LabWhite}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Автор: Віноградова О. (група 621п, ХАІ)" Foreground="{StaticResource LabWhite}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Рік: 2026" Foreground="{StaticResource LabWhite}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Технології: C#, .NET 8, WPF, SharpVectors" Foreground="{StaticResource SteelGrey}"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                    <TextBlock Text="Вигаданий навчальний проєкт. Усі назви й дані вигадані."
+                               Foreground="{StaticResource SteelGrey}" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,16"/>
+                    <Button Content="Закрити" Width="120" Padding="6" Click="CloseAbout_Click"/>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</Window>
