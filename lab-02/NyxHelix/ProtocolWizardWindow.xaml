@@ -1,0 +1,92 @@
+﻿<Window x:Class="NyxHelix.ProtocolWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новий протокол експерименту" Height="560" Width="680"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Реєстрація результату дослідження" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold"/>
+            <TextBlock x:Name="StepIndicator" Text="Крок 1 з 3 — оберіть штам і перевірте допуск"
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="Step1Panel" Grid.Row="1">
+            <TextBlock Text="Оберіть штам із реєстру:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <ListBox x:Name="WizardStrainList" Height="230" Background="{DynamicResource BgSurfaceBrush}"
+                     BorderBrush="{DynamicResource BorderSubtleBrush}" SelectionChanged="WizardStrainList_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="4,6">
+                            <TextBlock Text="{Binding Code}" FontWeight="Bold" Width="70" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding Name}" Width="180" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding ClearanceBadge}" HorizontalAlignment="Right" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Border x:Name="ClearanceBanner" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+                <TextBlock x:Name="ClearanceInfoText" Text="Оберіть штам, щоб перевірити рівень допуску." TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="Step2Panel" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Дата дослідження:" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <ComboBox x:Name="DateCombo" Width="220" HorizontalAlignment="Left" Padding="8,6" Margin="0,0,0,14">
+                <ComboBoxItem Content="Сьогодні, 24.12.2026" IsSelected="True"/>
+                <ComboBoxItem Content="Завтра, 25.12.2026"/>
+                <ComboBoxItem Content="Післязавтра, 26.12.2026"/>
+            </ComboBox>
+
+            <TextBlock Text="Часовий слот стерильної камери (звичайні — вільні, червоний — обрано, тьмяні — зайняті):"
+                       FontWeight="SemiBold" Margin="0,0,0,8" TextWrapping="Wrap"/>
+            <UniformGrid x:Name="SlotsGrid" Columns="4" Margin="0,0,0,12"/>
+
+            <Border x:Name="SlotStatusBanner" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="10">
+                <TextBlock x:Name="SlotStatusText" Text="Оберіть вільний слот для розблокування кнопки «Далі»."
+                           FontSize="{DynamicResource FontSizeBody}" TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="Step3Panel" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Відповідальний дослідник *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ResearcherBox" Text="Ірина В." Padding="8,6" Margin="0,0,0,12"
+                     Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+            <TextBlock Text="Новий статус штаму *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="NewStatusCombo" Padding="8,6" Margin="0,0,0,12">
+                <ComboBoxItem Content="Дослідження" IsSelected="True"/>
+                <ComboBoxItem Content="Тестування"/>
+                <ComboBoxItem Content="Ізольовано"/>
+                <ComboBoxItem Content="Архів"/>
+            </ComboBox>
+
+            <TextBlock Text="Результат експерименту та примітка *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="NotesBox" Height="95" AcceptsReturn="True" TextWrapping="Wrap" Padding="8"
+                     Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+            <TextBlock x:Name="Step3Error" Text="" Foreground="{DynamicResource StatusDangerBrush}" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="SummaryPanel" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center">
+            <TextBlock Text="✅ Запис підтверджено і збережено!" FontSize="19" FontWeight="Bold"
+                       Foreground="{DynamicResource StatusOkBrush}" Margin="0,0,0,12"/>
+            <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="16">
+                <TextBlock x:Name="SummaryText" FontSize="{DynamicResource FontSizeBody}" TextWrapping="Wrap" LineHeight="24"/>
+            </Border>
+        </StackPanel>
+
+        <DockPanel Grid.Row="2" Margin="0,16,0,0">
+            <Button x:Name="BtnBack" Content="← Назад" Click="Back_Click" Style="{StaticResource SecondaryBtn}" Visibility="Collapsed"/>
+            <Button x:Name="BtnNext" Content="Далі →" Click="Next_Click" Style="{StaticResource PrimaryBtn}"
+                    HorizontalAlignment="Right" DockPanel.Dock="Right" IsEnabled="False"/>
+        </DockPanel>
+    </Grid>
+</Window>

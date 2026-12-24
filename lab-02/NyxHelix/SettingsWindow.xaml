@@ -1,0 +1,90 @@
+﻿<Window x:Class="NyxHelix.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Налаштування NYX HELIX" Height="500" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource BgSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="14">
+            <StackPanel>
+                <TextBlock Text="Налаштування" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold" Margin="0,0,0,16"/>
+                <Button x:Name="TabGraphics" Content="🎨 Графіка й масштаб" Click="NavGraphics_Click" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,8"/>
+                <Button x:Name="TabLanguage" Content="🌐 Мова" Click="NavLanguage_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"/>
+                <Button x:Name="TabRemarks" Content="💬 Зауваження" Click="NavRemarks_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"/>
+                <Button x:Name="TabGeneral" Content="⚙ Загальні" Click="NavGeneral_Click" Style="{StaticResource SecondaryBtn}"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="24">
+            <StackPanel x:Name="PanelGraphics" Visibility="Visible">
+                <TextBlock Text="Графіка і доступність" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold" Margin="0,0,0,14"/>
+                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <DockPanel>
+                        <StackPanel Width="320">
+                            <TextBlock Text="Світла лабораторна тема" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeBody}"/>
+                            <TextBlock Text="Знижує втому очей при яскравому освітленні (REQ-UI-01)." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeSmall}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <CheckBox x:Name="LightThemeCheck" Content="УВІМК" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" Click="ThemeCheck_Click"/>
+                    </DockPanel>
+                </Border>
+
+                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="Масштаб інтерфейсу та тексту (REQ-UI-04)" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeBody}" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="100% (Стандарт)" Click="Scale100_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
+                            <Button Content="120% (Збільшений)" Click="Scale120_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
+                            <Button Content="135% (Великий)" Click="Scale135_Click" Style="{StaticResource SecondaryBtn}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="PanelLanguage" Visibility="Collapsed">
+                <TextBlock Text="Мова інтерфейсу" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold" Margin="0,0,0,14"/>
+                <TextBlock Text="Зміна застосовується миттєво без перезапуску й зберігається локально." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                <UniformGrid Columns="2">
+                    <Button Content="🇺🇦 Українська" Click="LangUk_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0" Padding="16"/>
+                    <Button Content="🇬🇧 English" Click="LangEn_Click" Style="{StaticResource SecondaryBtn}" Margin="8,0,0,0" Padding="16"/>
+                </UniformGrid>
+            </StackPanel>
+
+            <StackPanel x:Name="PanelRemarks" Visibility="Collapsed">
+                <TextBlock Text="Зауваження до прототипу" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold" Margin="0,0,0,14"/>
+                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="16">
+                    <StackPanel>
+                        <TextBlock x:Name="RemarkModeDesc" Text="Опишіть незручність інтерфейсу — зауваження збережеться у локальному списку." TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <Button x:Name="BtnRemarkAction" Content="✍ Залишити зауваження" Click="RemarkAction_Click" Style="{StaticResource PrimaryBtn}" HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="RemarkFeedbackText" Text="" Foreground="{DynamicResource StatusOkBrush}" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="PanelGeneral" Visibility="Collapsed">
+                <TextBlock Text="Загальні налаштування" FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold" Margin="0,0,0,14"/>
+                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <DockPanel>
+                        <TextBlock Text="Підтверджувати вихід із програми" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <CheckBox x:Name="ConfirmExitCheck" Content="УВІМК" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" Click="ExitCheck_Click"/>
+                    </DockPanel>
+                </Border>
+                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock x:Name="ModeStatusText" Text="Поточний режим: Користувач" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <Button x:Name="BtnToggleDevMode" Content="Перейти в режим розробника" Click="ToggleDevMode_Click" Style="{StaticResource SecondaryBtn}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <Button Content="↺ Скинути дані й налаштування" Click="ResetAll_Click" Style="{StaticResource SecondaryBtn}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
