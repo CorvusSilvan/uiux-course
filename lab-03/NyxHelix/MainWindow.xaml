@@ -1,0 +1,330 @@
+﻿<Window x:Class="NyxHelix.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+        Title="NYX HELIX — Strain Control System v3.0.0"
+        Height="740" Width="1180" MinHeight="640" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource BgSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16">
+                <StackPanel DockPanel.Dock="Top" Margin="0,4,0,20">
+                    <svgc:SvgViewbox Source="Assets/logo-transparent.svg" Height="54" HorizontalAlignment="Left"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="10,6" Margin="0,14,0,0">
+                        <TextBlock Text="{DynamicResource S_ClearanceBadge}"
+                                   Foreground="{DynamicResource StatusOkBrush}"
+                                   FontSize="{DynamicResource FontSizeSmall}" FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Button Content="{DynamicResource S_Settings}" Click="OpenSettings_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8" HorizontalContentAlignment="Left"/>
+                    <Button Content="{DynamicResource S_About}" Click="AboutButton_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8" HorizontalContentAlignment="Left"/>
+                    <Button Content="{DynamicResource S_Exit}" Click="Exit_Click"
+                            Style="{StaticResource SecondaryBtn}" Foreground="{DynamicResource StatusDangerBrush}"
+                            HorizontalContentAlignment="Left"/>
+                    <TextBlock Text="v3.0.0 · ХАІ каф. 603 · 2026"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontSize="11" Margin="4,12,0,0"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <Button x:Name="BtnTabRegistry" Content="{DynamicResource S_NavRegistry}" Click="NavRegistry_Click"
+                            Style="{StaticResource PrimaryBtn}" Margin="0,0,0,8"/>
+                    <Button x:Name="BtnTabArchive" Content="{DynamicResource S_NavArchive}" Click="NavArchive_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,0,8"/>
+                    <Button x:Name="BtnTabLabs" Content="{DynamicResource S_NavLabs}" Click="NavLabs_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,0,16"/>
+                    <Button Content="{DynamicResource S_NavWizard}" Click="OpenWizard_Click"
+                            Style="{StaticResource SecondaryBtn}" BorderBrush="{DynamicResource AccentBrush}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,16">
+                <TextBlock x:Name="HeaderTitle" Text="{DynamicResource S_NavRegistry}"
+                           FontSize="{DynamicResource FontSizeHeader}" FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="≡" Click="HamburgerBtn_Click" Style="{StaticResource SecondaryBtn}"
+                            FontSize="18" Padding="12,4" ToolTip="Меню налаштувань та майстра">
+                        <Button.ContextMenu>
+                            <ContextMenu x:Name="HamburgerMenu">
+                                <MenuItem Header="⚙ Налаштування (Тема, Мова, Масштаб)" Click="OpenSettings_Click"/>
+                                <MenuItem Header="📋 Записати протокол (Майстер 3 кроки)" Click="OpenWizard_Click"/>
+                                <Separator/>
+                                <MenuItem Header="ℹ Про застосунок" Click="AboutButton_Click"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+
+            <Grid x:Name="PanelRegistry" Grid.Row="1" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,14">
+                    <TextBox x:Name="SearchBox" Width="220" Padding="8,7" Margin="0,0,10,6"
+                             Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                             BorderBrush="{DynamicResource BorderSubtleBrush}" FontSize="{DynamicResource FontSizeBody}"
+                             TextChanged="FilterChanged" ToolTip="{DynamicResource S_SearchHint}"/>
+                    <ComboBox x:Name="LabFilterCombo" Width="185" Padding="8,6" Margin="0,0,10,6"
+                              FontSize="{DynamicResource FontSizeBody}" SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="Усі лабораторії" IsSelected="True"/>
+                        <ComboBoxItem Content="Лабораторія «Нікта»"/>
+                        <ComboBoxItem Content="Лабораторія «Ерен»"/>
+                        <ComboBoxItem Content="Лабораторія «Гекса»"/>
+                    </ComboBox>
+                    <ComboBox x:Name="StatusFilterCombo" Width="165" Padding="8,6" Margin="0,0,10,6"
+                              FontSize="{DynamicResource FontSizeBody}" SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="Усі статуси" IsSelected="True"/>
+                        <ComboBoxItem Content="Ізольовано"/>
+                        <ComboBoxItem Content="Дослідження"/>
+                        <ComboBoxItem Content="Тестування"/>
+                        <ComboBoxItem Content="Архів"/>
+                    </ComboBox>
+                    <Button Content="{DynamicResource S_BtnResetFilter}" Click="ResetFilter_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,14,6"/>
+                    <Button Content="{DynamicResource S_BtnAddProtocol}" Click="OpenWizard_Click"
+                            Style="{StaticResource PrimaryBtn}" Margin="0,0,10,6"/>
+                    <Button Content="{DynamicResource S_BtnDelete}" Click="DeleteStrain_Click"
+                            Style="{StaticResource SecondaryBtn}" Margin="0,0,0,6"/>
+                </WrapPanel>
+
+                <ListBox x:Name="StrainList" Grid.Row="1" Background="{DynamicResource BgSurfaceBrush}"
+                         BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                         Padding="6" HorizontalContentAlignment="Stretch" SelectionChanged="StrainList_SelectionChanged">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="0,3"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="190"/>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Code}" FontWeight="Bold"
+                                           FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}"
+                                           FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Lab}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{Binding StatusBadge}" FontWeight="SemiBold"
+                                           FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="{Binding ClearanceBadge}" HorizontalAlignment="Right"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border Grid.Row="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="SelectedStrainHeader" Text="Оберіть штам зі списку для перегляду деталей і приміток"
+                                       FontWeight="SemiBold" FontSize="{DynamicResource FontSizeBody}"/>
+                            <TextBlock x:Name="SelectedStrainMeta" Text="" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="{DynamicResource FontSizeSmall}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Відкрити схему штаму →" Click="OpenSelectedSchema_Click"
+                                Style="{StaticResource SecondaryBtn}" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="PanelArchive" Grid.Row="1" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                    <Button DockPanel.Dock="Top" Content="{DynamicResource S_BtnAttach}" Click="AttachImage_Click"
+                            Style="{StaticResource PrimaryBtn}" Margin="0,0,0,10"/>
+                    <ListBox x:Name="ArchiveList" Background="{DynamicResource BgSurfaceBrush}"
+                             BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                             SelectionChanged="ArchiveList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4,6">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               FontSize="{DynamicResource FontSizeBody}" TextWrapping="Wrap"/>
+                                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeSmall}">
+                                        <Run Text="{Binding StrainCode}"/> · <Run Text="{Binding Version}"/> · <Run Text="{Binding Author}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBlock Text="Тло перегляду:" VerticalAlignment="Center" Margin="0,0,8,0"
+                                   FontSize="{DynamicResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <Button Content="Нейтральне сіре" Click="CanvasNeutral_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,6,0" Padding="8,4"/>
+                        <Button Content="Біле" Click="CanvasWhite_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,6,0" Padding="8,4"/>
+                        <Button Content="Темне" Click="CanvasDark_Click" Style="{StaticResource SecondaryBtn}" Margin="0,0,16,0" Padding="8,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                            <Button Content="−" Click="ZoomOut_Click" Style="{StaticResource SecondaryBtn}" Padding="10,4"/>
+                            <TextBlock x:Name="ZoomLabel" Text="100%" VerticalAlignment="Center" Margin="8,0" FontWeight="SemiBold"/>
+                            <Button Content="+" Click="ZoomIn_Click" Style="{StaticResource SecondaryBtn}" Padding="10,4"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border x:Name="ArchiveCanvas" Grid.Row="1" Background="#7A7D82" CornerRadius="8"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" ClipToBounds="True">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+                                <Grid.LayoutTransform>
+                                    <ScaleTransform x:Name="ArchiveZoomTransform" ScaleX="1" ScaleY="1"/>
+                                </Grid.LayoutTransform>
+                                <svgc:SvgViewbox x:Name="ArchiveSvgView" Width="420" Height="290" Visibility="Collapsed"/>
+                                <Image x:Name="ArchiveBitmapView" MaxWidth="520" MaxHeight="360" Stretch="Uniform" Visibility="Collapsed"/>
+                            </Grid>
+                        </ScrollViewer>
+                    </Border>
+
+                    <Border Grid.Row="2" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="12" Margin="0,10,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <TextBlock Text="Код штаму" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox x:Name="AssetStrainBox" Padding="6,4" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Text="Версія" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox x:Name="AssetVersionBox" Padding="6,4" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                <TextBlock Text="Примітка ілюстратора" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox x:Name="AssetNoteBox" Padding="6,4" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="{DynamicResource S_BtnSaveAsset}" Click="SaveAssetMeta_Click"
+                                    Style="{StaticResource PrimaryBtn}" VerticalAlignment="Bottom"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="PanelLabs" Grid.Row="1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="3" Margin="0,0,0,16">
+                    <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="Лабораторія «Нікта»" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubheader}"/>
+                            <TextBlock Text="Рівень біобезпеки: BSL-4" Foreground="{DynamicResource StatusDangerBrush}" Margin="0,4,0,2"/>
+                            <TextBlock x:Name="LabNiktaCount" Text="Штамів у роботі: 2" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="4,0">
+                        <StackPanel>
+                            <TextBlock Text="Лабораторія «Ерен»" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubheader}"/>
+                            <TextBlock Text="Рівень біобезпеки: BSL-3" Foreground="{DynamicResource StatusInfoBrush}" Margin="0,4,0,2"/>
+                            <TextBlock x:Name="LabErenCount" Text="Штамів у роботі: 1" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="8,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Лабораторія «Гекса»" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubheader}"/>
+                            <TextBlock Text="Рівень біобезпеки: BSL-3/4" Foreground="{DynamicResource StatusWarnBrush}" Margin="0,4,0,2"/>
+                            <TextBlock x:Name="LabHexaCount" Text="Штамів у роботі: 2" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <DockPanel Grid.Row="1">
+                    <TextBlock DockPanel.Dock="Top" Text="Журнал аудиту дій (хто й коли змінював записи)"
+                               FontWeight="SemiBold" FontSize="{DynamicResource FontSizeSubheader}" Margin="0,0,0,8"/>
+                    <ListBox x:Name="AuditList" Background="{DynamicResource BgSurfaceBrush}"
+                             BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" Padding="6">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4,6">
+                                    <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="{DynamicResource FontSizeBody}">
+                                        <Run Text="{Binding Timestamp}"/> · <Run Text="{Binding StrainCode}"/> · <Run Text="{Binding Action}"/>
+                                    </TextBlock>
+                                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeSmall}">
+                                        <Run Text="{Binding Actor}"/> — <Run Text="{Binding Details}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="AboutPanel" Grid.ColumnSpan="2" Background="#AA000000" Visibility="Collapsed">
+            <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}"
+                    BorderThickness="2" CornerRadius="8" Width="480" Padding="24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <svgc:SvgViewbox Source="Assets/logo-transparent.svg" Height="74" Margin="0,0,0,12"/>
+                    <TextBlock Text="NYX HELIX — Strain Control System" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Версія: 3.0.0 (Практична робота №3)" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    <TextBlock Text="Автор: Віноградова О. О. (група 621п, НАУ «ХАІ»)" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    <TextBlock Text="Технології: C#, .NET 8, WPF, SharpVectors, JSON Storage" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    <TextBlock Text="Вигаданий навчальний проєкт. Усі персонажі, штами й дані вигадані." FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,10,0,16" TextWrapping="Wrap"/>
+                    <Button Content="Закрити" Click="CloseAbout_Click" Style="{StaticResource PrimaryBtn}" Width="140" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
